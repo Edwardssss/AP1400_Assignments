@@ -6,8 +6,9 @@
 #include <vector>
 #include "unique_ptr.h"
 #include "shared_ptr.h"
+#include "unique_ptr.hpp"
+#include "shared_ptr.hpp"
 
-/*
 TEST(HW4Test, TEST1) {
     UniquePtr<int> ptr1{new int{10}};
     EXPECT_EQ(*ptr1.get(), 10);
@@ -203,7 +204,6 @@ TEST(HW4Test, TEST21) {
     EXPECT_EQ(ptr1.use_count(), 2);
     EXPECT_EQ(ptr2.use_count(), 2);
 }
-*/
 
 
 

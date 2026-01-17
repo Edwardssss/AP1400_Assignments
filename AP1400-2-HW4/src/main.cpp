@@ -1,14 +1,30 @@
 #include <iostream>
 #include <gtest/gtest.h>
-#include "unique_ptr.h"
 #include "shared_ptr.h"
+#include "unique_ptr.hpp"
+#include "shared_ptr.hpp"
 
 int main(int argc, char **argv)
 {
-    if (true) // make false to run unit-tests
+    if (false) // make false to run unit-tests
     {
-        // debug section 
-        
+        // debug section
+        SharedPtr<std::string> ptr1{make_shared<std::string>("hello world!")};
+        {
+            {
+                SharedPtr<std::string> ptr2{ptr1};
+                EXPECT_EQ(ptr1.use_count(), 2);
+                EXPECT_EQ(ptr2.use_count(), 2);
+            }
+            EXPECT_EQ(ptr1.use_count(), 1);
+            SharedPtr<std::string> ptr3{ptr1};
+            EXPECT_EQ(ptr1.use_count(), 2);
+            EXPECT_EQ(ptr3.use_count(), 2);
+        }
+        EXPECT_EQ(ptr1.use_count(), 1);
+        ptr1.~SharedPtr();
+        EXPECT_EQ(ptr1.use_count(), 0);
+        EXPECT_EQ(ptr1.get(), nullptr);
     }
     else
     {

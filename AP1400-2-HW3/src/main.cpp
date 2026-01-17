@@ -4,10 +4,11 @@
 
 int main(int argc, char **argv)
 {
-    if (true) // make false to run unit-tests
+    if (false) // make false to run unit-tests
     {
         // debug section
-
+        BST bst1{5, 1, 10, 2, 8, 50, 4, 60};
+        BST bst2{bst1++};
     }
     else
     {

@@ -35,3 +35,4 @@ build/
 *.exe
 *.out
 *.app
+CMakeLists.txt.user

@@ -8,7 +8,7 @@
 #include "q3.h"
 #include "q4.h"
 
-/*
+
 TEST(HW6Test, TEST1) {
     auto min1 = q1::gradient_descent(0.01, 0.1, cos);
     EXPECT_NEAR(min1, 3.14, 0.1);
@@ -96,9 +96,5 @@ TEST(HW6Test, TEST9) {
     auto kalman{q4::kalman_filter(sensors)};
     EXPECT_NEAR(kalman.x, 1.102, 0.01);
     EXPECT_NEAR(kalman.y, 0.4440, 0.01);
-    // std::cout << kalman.x << ", " << kalman.y << std::endl;
+    std::cout << kalman.x << ", " << kalman.y << std::endl;
 }
-*/
-
-
-
